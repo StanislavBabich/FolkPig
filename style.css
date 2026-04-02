@@ -1,0 +1,131 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #ffffff;
+}
+
+.stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.circle-black {
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.btn-start {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: none;
+  background: #18a558;
+  color: #fff;
+  font-weight: 700;
+  font-size: 22px;
+  cursor: pointer;
+  transition: transform 180ms ease, filter 180ms ease;
+}
+
+.btn-start:hover {
+  transform: scale(1.03);
+  filter: brightness(1.05);
+}
+
+.btn-start:active {
+  transform: scale(0.99);
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 250ms ease;
+}
+
+.modal-overlay.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal {
+  width: min(720px, calc(100vw - 32px));
+  background: #111;
+  border-radius: 16px;
+  padding: 18px 18px 14px;
+
+  transform: translateY(10px) scale(0.98);
+  opacity: 0;
+  transition: transform 280ms ease, opacity 280ms ease;
+}
+
+.modal-overlay.is-open .modal {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+.modal-close {
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 28px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.modal-overlay .modal {
+  position: relative;
+}
+.modal-overlay .modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+.modal-media {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 36px;
+}
+
+.modal-img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  display: block;
+}
+
+.modal-media audio {
+  width: 100%;
+  outline: none;
+}
+
